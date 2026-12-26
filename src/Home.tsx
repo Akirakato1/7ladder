@@ -4,6 +4,7 @@ import { CODE_PATTERN, DEFAULT_SETTINGS, MAX_NAME, MAX_SEATS, MIN_SEATS } from '
 import { modeHint, Rules } from './RoomRules'
 import { Fan, Suits } from './Art'
 import { createRoom, credentials, joinRoom, preview, recentRoom } from './network'
+import { navigate } from './navigation'
 import { Dialog, Utilities } from './ui'
 import { AvatarPicker } from './AvatarPicker'
 import { AVATARS } from '../shared/avatar'
@@ -32,8 +33,9 @@ function RoomForm({ action, invite }: { action: Action; invite?: string }) {
   const joining = action === 'join'
   const creating = action === 'create'
 
-  async function submit(event: FormEvent) {
+  async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
+    const form = event.currentTarget
     if (busy || preparing) return
     if (!creating && !CODE_PATTERN.test(code)) {
       return setError('Enter a four-letter room code. Codes never use I or O.')
@@ -44,12 +46,16 @@ function RoomForm({ action, invite }: { action: Action; invite?: string }) {
     setBusy(true)
     setError('')
     try {
-      if (creating) return await createRoom(fixed ? count : null, settings)
-      if (!joining || occupied) {
+      if (creating) {
+        const created = await createRoom(fixed ? count : null, settings)
+        if (form.isConnected) navigate('/board/' + created)
+      } else if (!joining || occupied) {
         await preview(code)
-        return location.assign((joining ? '/play/' : '/board/') + code)
+        if (form.isConnected) navigate((joining ? '/play/' : '/board/') + code)
+      } else {
+        await joinRoom(code, name.trim(), avatar)
+        if (form.isConnected) navigate('/play/' + code, 'replace')
       }
-      await joinRoom(code, name.trim(), avatar)
     } catch (err) {
       setError((err as Error).message)
       setBusy(false)
@@ -103,13 +109,11 @@ function RoomForm({ action, invite }: { action: Action; invite?: string }) {
 
 export function Home({ invite }: { invite?: string }) {
   const [recent, setRecent] = useState<Awaited<ReturnType<typeof recentRoom>>>()
-  const [invitation, setInvitation] = useState(invite)
   useEffect(() => { recentRoom().then(setRecent).catch(() => {}) }, [])
   const [action, setAction] = useState<Action | null>(invite ? 'join' : null)
   function close() {
-    if (invite) history.replaceState(null, '', '/')
-    setInvitation(undefined)
-    setAction(null)
+    if (invite) navigate('/', 'replace')
+    else setAction(null)
   }
   return <div className="home">
     <header className="navigation"><Utilities/></header>
@@ -125,7 +129,7 @@ export function Home({ invite }: { invite?: string }) {
       {recent && <a className="copy" href={recent.href}><RotateCcw/>{t(`Return to ${recent.code}`, `${recent.code} に戻る`, `返回房间 ${recent.code}`)}</a>}
     </main>
     {action && <Dialog title={actionTitle(action)} close={close} wide={action === 'join'}>
-      <RoomForm action={action} invite={invitation}/>
+      <RoomForm action={action} invite={invite}/>
     </Dialog>}
   </div>
 }

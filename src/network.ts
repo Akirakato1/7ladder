@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { navigate } from './navigation'
 import { CODE_PATTERN } from '../shared/protocol'
 import type { ClientMessage, RoomSettings, RoomView, ServerMessage } from '../shared/protocol'
 import { cue, roomSounds } from './sound'
@@ -75,7 +76,7 @@ async function request<T>(path: string, data?: unknown): Promise<T> {
 export async function createRoom(seats: number | null, settings: RoomSettings) {
   const { code, hostToken } = await request<{ code: string; hostToken: string }>('', { seats, settings })
   remember(code, { hostToken })
-  location.assign('/board/' + code)
+  return code
 }
 
 export const preview = (code: string) => request<RoomView>('/' + code)
@@ -84,7 +85,6 @@ export async function joinRoom(code: string, name: string, avatar: string) {
   const previous = credentials(code)
   const player = await request<{ playerId: string; playerToken: string }>('/' + code + '/join', { name, avatar })
   remember(code, { hostToken: previous.hostToken, ...player })
-  location.replace('/play/' + code)
 }
 
 // Resyncs and pause/resume keep the same round and step. Only signal the
@@ -138,8 +138,8 @@ export function useRoom(code: string, playing: boolean) {
       setRoom(undefined)
       if (reason === 'expired') remember(code, {})
       else if (credentials(code).playerToken === playerToken) remember(code, { hostToken: credentials(code).hostToken })
-      if (reason === 'satOut') return location.replace('/board/' + code)
-      if (leaving.current) location.replace(hostToken ? '/board/' + code : '/')
+      if (reason === 'satOut') return navigate('/board/' + code, 'replace')
+      if (leaving.current) navigate(hostToken ? '/board/' + code : '/', 'replace')
     }
 
     function reconnect() {

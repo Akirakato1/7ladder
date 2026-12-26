@@ -267,6 +267,10 @@
     height: max(40px, 5.8vh); font-size: var(--tv-menu); border-radius: 4em; gap: .45em;
   }
   .room:not(.player-game) .toolbar .icon { width: max(40px, 5.8vh) }
+  @media (min-width: 960px) {
+    .room:not(.player-game) .toolbar .sound-switch[data-sound="locked"] { width: auto; padding-inline: .9em }
+    .room:not(.player-game) .toolbar .sound-switch span { display: inline }
+  }
   .room:not(.player-game) .toolbar .utility { padding-inline: .9em }
   .room:not(.player-game) .toolbar :is(.utility,.icon) svg { width: 1.15em; height: 1.15em }
   .room:not(.player-game) .toolbar .language-list { font-size: var(--tv-menu); width: 10em }

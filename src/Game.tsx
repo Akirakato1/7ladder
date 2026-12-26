@@ -10,6 +10,7 @@ import { suitPaths } from './table/tile'
 import Hand from './Hand'
 import { SeatShuffle } from './SeatShuffle'
 import { Avatar } from './Avatar'
+import { BoardHandoff } from './BoardHandoff'
 
 export function exchangeRole(room: RoomView) {
   if (!room.me || room.paused || !room.request || room.phase !== 'playing') return
@@ -166,15 +167,18 @@ const SeatAvatar = memo(Avatar)
 
 function Seats({ room, offset }: { room: RoomView; offset: number }) {
   const active = room.paused ? null : room.request?.giverId ?? room.turnId
+  const exchange = !room.me && !room.paused ? room.request : null
   const mood = useExpressions(room, offset)
   return <div className="seat-list" aria-label={t('Clockwise seats', '時計回りの席順', '顺时针座次')}>
     {room.players.map(p => <div className={'seat' + (active === p.id ? ' current' : '')} key={p.id}
+      data-handoff={p.id === exchange?.giverId ? 'giver' : p.id === exchange?.askerId ? 'receiver' : undefined}
       aria-current={active === p.id ? 'step' : undefined}>
       <span className="seat-avatar"><SeatAvatar avatar={p.avatar} mood={mood(p.id)}/></span>
       <div className="seat-label">
         <strong dir="auto">{p.name}{p.id === room.me?.id && <small>{t(' · you', ' · 自分', ' · 我')}</small>}</strong>
         {active === p.id && <span className="turn-tag"><ChevronRight/>{room.request
           ? t('Give a card', '1枚渡す', '给牌') : t('Turn', '手番', '出牌')}</span>}
+        {exchange?.askerId === p.id && <span className="turn-tag"><ArrowRight/>{t('Receiving', 'カード待ち', '收牌中')}</span>}
       </div>
       {!p.connected && <WifiOff size={15} aria-label={t('Offline', 'オフライン', '离线')}/>}
       {p.place ? <span className="out"><Agari/> {ordinal(p.place)}</span>
@@ -202,13 +206,13 @@ function Sidebar({ room, send, offset }: Props) {
         <Resume room={room} send={send}/>
       </> : room.phase === 'sevens' ? <>
         <h3>{headline(room)}</h3><p>{updateText(room)}</p>
-      </> : room.request ? <>
-        <div className="eyebrow">{headline(room)}</div><p>{updateText(room)}</p>
-      </> : last && <>
-        <div className="eyebrow">{t('Last play', '直前のプレイ', '上一手')}</div>
-        <p><strong dir="auto">{name(room, last.playerId)}</strong></p>
-        <PlayMarks card={last.card} pair={pair}/>
-      </>}
+      </> : <BoardHandoff key={room.round} room={room}>
+        {last && <>
+          <div className="eyebrow">{t('Last play', '直前のプレイ', '上一手')}</div>
+          <p><strong dir="auto">{name(room, last.playerId)}</strong></p>
+          <PlayMarks card={last.card} pair={pair}/>
+        </>}
+      </BoardHandoff>}
     </section>
   </aside>
 }

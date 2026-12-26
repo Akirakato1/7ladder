@@ -150,7 +150,11 @@ test('six seats, visible turn, expressive avatars and event audio on the shared 
   expect(new Set(styles).size).toBe(1)
   await expect(page.locator('.seat-avatar svg')).toHaveCount(6)
   await expect(page.locator('.history, .round-status, .hand-card')).toHaveCount(0)
+  // The board may already be audible without interaction on this browser.
+  const mute = page.getByRole('button', {name:'Mute sounds'})
+  if (await mute.isVisible()) await mute.click()
   await page.getByRole('button', {name:'Enable sounds'}).click()
+  await expect(page.getByRole('button', {name:'Mute sounds'})).toBeVisible()
   const sounds = () => page.evaluate(() => Number(document.documentElement.dataset.sounds || 0))
   await expect.poll(sounds).toBeGreaterThan(0)
   if (process.env.PREVIEW) {

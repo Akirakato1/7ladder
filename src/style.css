@@ -75,6 +75,8 @@ svg { flex-shrink: 0; vertical-align: middle }
 }
 .utility { padding: 0 17px; gap: 8px }
 .icon { width: 43px; flex-shrink: 0 }
+.sound-switch[data-sound="locked"] { color: var(--gold); border-color: currentColor }
+.sound-switch span { display: none }
 .primary, .secondary {
   border-radius: 13px; min-height: 54px; padding: 12px 25px;
   font-size: 17px; font-weight: 720; gap: 11px; letter-spacing: -.015em;

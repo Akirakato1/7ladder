@@ -4,9 +4,9 @@ import { SLIDE_MS, STAGGER_MS } from './table/layout'
 import { createCueSequence, type Cue } from './effects/cues'
 import bankUrl from './effects/table.wav?url'
 
-const muteKey = '7ladder:muted'
+// Each fresh page starts with sound enabled. A deliberate mute follows
+// this tab through room navigation and rematches.
 let muted = false
-try { muted = localStorage.getItem(muteKey) === '1' } catch { /* Session only. */ }
 let context: AudioContext | undefined
 let output: GainNode | undefined
 let resuming: Promise<void> | undefined
@@ -24,8 +24,7 @@ const subscribe = (fn: () => void) => {
 const state = () => muted ? 'muted' : context?.state === 'running' ? 'on' : 'locked'
 export function useSound() { return useSyncExternalStore(subscribe, state) }
 
-// Download once in the background. Leave decoding until the first gesture
-// so opening the page never creates a locked AudioContext on iOS.
+// Download and decode once, including on a TV that never gets a tap.
 function preload() {
   return download ??= fetch(bankUrl).then(r => r.ok ? r.arrayBuffer() : null).catch(() => null)
 }
@@ -42,7 +41,7 @@ function load(ctx: AudioContext) {
   return bank
 }
 
-function unlock() {
+function unlock(gesture = true) {
   if (muted || !window.AudioContext) return
   try {
     if (!context) {
@@ -51,7 +50,14 @@ function unlock() {
       output.connect(ctx.destination)
       ctx.onstatechange = notify
     }
-    if (context.state !== 'running') resuming = context.resume().catch(() => {})
+    // An autoplay-blocked context can stay suspended indefinitely. Only
+    // request a resume on an interaction, never queue a room's events on it.
+    if (gesture && context.state !== 'running') {
+      const attempt = resuming = context.resume().catch(() => {})
+      // A disallowed resume may never resolve, even after a key event.
+      // Stop holding subsequent cues once the first gesture is stale.
+      window.setTimeout(() => { if (resuming === attempt) resuming = undefined }, 180)
+    }
     void load(context)
     notify()
   } catch { /* Audio is optional on TVs without Web Audio support. */ }
@@ -59,7 +65,7 @@ function unlock() {
 
 export function cue(id: Cue, delayMs = 0, volume = 1, rate = 1) {
   const ctx = context
-  if (!ctx || muted || document.hidden || !volume) return
+  if (!ctx || muted || document.hidden || !volume || (ctx.state !== 'running' && !resuming)) return
   const epoch = generation
   const due = performance.now() + delayMs
   void Promise.all([load(ctx), resuming]).then(([buffer]) => {
@@ -82,7 +88,6 @@ export function cue(id: Cue, delayMs = 0, volume = 1, rate = 1) {
 export function toggleSound() {
   muted = state() === 'on'
   generation++
-  try { localStorage.setItem(muteKey, muted ? '1' : '0') } catch { /* Session only. */ }
   if (!muted) unlock()
   if (output && context) {
     // Avoid clipping a sound mid-cycle or replaying scheduled landings on unmute.
@@ -94,14 +99,14 @@ export function toggleSound() {
   if (!muted) cue('turn')
 }
 
-// Browsers require an interaction on this particular page before playback.
-// Exclude the sound switch so the first tap can unlock a fresh TV page.
+// Browsers that permit autoplay start immediately. For the rest, accept
+// a tap, a key or a click-only TV remote. The speaker has its own handler.
 export function listenForSound() {
-  if (!muted && window.AudioContext) void preload()
+  unlock(false)
   const activate = (event: Event) => {
-    if (!(event.target as Element)?.closest?.('.sound-switch')) unlock()
+    if ((context?.state !== 'running' || !bank) && !(event.target as Element)?.closest?.('.sound-switch')) unlock()
   }
-  for (const event of ['pointerdown', 'touchend', 'keydown']) document.addEventListener(event, activate, true)
+  for (const event of ['pointerdown', 'touchend', 'keydown', 'click']) document.addEventListener(event, activate, true)
   document.addEventListener('click', event => {
     const button = (event.target as Element)?.closest?.('button, a')
     if (button && !button.matches('.sound-switch, .hand-card, .hand-sort button, .hand-feedback button')) cue('tap')
@@ -130,15 +135,18 @@ export function roomSounds(before: RoomView, next: RoomView) {
     }
   }
   const changed = before.step !== next.step || dealt
-  // The giver gets a distinct alert on their private screen, even with the board open.
-  if (changed && board && next.request && me !== next.request.askerId && me !== next.request.giverId) cue('request')
-  if (changed && next.lastGift && (board || me === next.lastGift.askerId)) cue('receive')
+  // The private giver's knock and vibration are handled by useRequestAlert.
+  if (changed && board && next.request && me !== next.request.askerId && me !== next.request.giverId) {
+    cue(me ? 'request' : 'giveAlert')
+  }
+  const flight = !me && !reduced ? 320 : 0
+  if (changed && next.lastGift && (board || me === next.lastGift.askerId)) cue('receive', flight)
   if (next.phase === 'finished' && before.phase !== 'finished') {
     cue('shuffle', slide + 60)
   } else if (next.phase === 'playing' && !next.request && (changed || before.paused) &&
     (board || me === next.turnId)) {
     const afterLanding = slide + (count - 1) * stagger + 155
-    cue('turn', count > 0 && board ? afterLanding : next.lastGift ? 235 : 80, me === next.turnId ? 1 : .4)
+    cue('turn', count > 0 && board ? afterLanding : next.lastGift ? flight + 235 : 80, me === next.turnId ? 1 : .4)
   }
   if (before.phase === 'lobby' && next.phase === 'lobby' && before.players.length !== next.players.length) cue('reorder')
 }

@@ -37,7 +37,9 @@ The shared board shows the active player in gold, with card counts beside each a
 
 A custom photo is static. The browser center-crops and resizes the photo to a JPEG of at most 160 × 160 pixels and 12 KiB. Anyone with the room link can see it. The Worker stores it separately from the turn state and removes it when the seat or room is discarded. Previously loaded images can remain in a browser cache.
 
-Use the speaker button to enable or mute effects. On small screens it is under **Room options**. Audio may need a tap on a newly opened board. Each device remembers its own mute preference. Web Audio plays a single local bank of edited paper and wood recordings. Repeated actions cycle through different takes. See [sound sources and formats](src/effects/SOURCES.md).
+Sound starts enabled on every fresh page, including shared boards. If a browser blocks autoplay on a direct link, press OK on the TV remote or tap **Enable sounds**. Use the speaker button to mute the current tab through room changes and rematches. On small screens it is under **Room options**. Web Audio plays a single local bank of edited paper and wood recordings. Repeated actions cycle through different takes. See [sound sources and formats](src/effects/SOURCES.md).
+
+The [shared board](videos/board-handoff.mp4) plays a double knock when someone asks for a card. The arrow points from the giver in peach to the recipient in mint. Both stay highlighted while the giver chooses. A face-down card slides across and a check mark confirms delivery. Only the two players see the card's face.
 
 When someone asks you for a card, the [**Give a card** banner](videos/giving-lock.png) shows their avatar and name. A [double knock](videos/give-alert.wav) and two short vibrations signal the request. Tap twice or flick up to give the card. On supported devices you can turn off **Vibrate on card requests** in **Room options** independently of sound. Keep your hand open in the foreground. [Safari on iPhone](https://caniuse.com/vibration) supports the visual and sound cues only.
 

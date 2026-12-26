@@ -67,8 +67,9 @@ export function SoundSwitch() {
   const title = state === 'on'
     ? t('Mute sounds', '効果音をオフにする', '关闭音效')
     : t('Enable sounds', '効果音をオンにする', '开启音效')
-  return <button className="icon sound-switch" aria-label={title} title={title} onClick={toggleSound}>
-    {state === 'on' ? <Volume2 size={19}/> : <VolumeX size={19}/>}
+  return <button className="icon sound-switch" data-sound={state} aria-label={title} title={title} onClick={toggleSound}>
+    {state === 'muted' ? <VolumeX size={19}/> : <Volume2 size={19}/>}
+    {state === 'locked' && <span>{title}</span>}
   </button>
 }
 
@@ -89,7 +90,7 @@ export function HelpButton({ modes = false }: { modes?: boolean }) {
 }
 
 export function Utilities() {
-  const [full, setFull] = useState(false)
+  const [full, setFull] = useState(() => !!document.fullscreenElement)
   const fullscreen = full
     ? t('Exit fullscreen', '全画面表示を終了', '退出全屏')
     : t('Fullscreen', '全画面表示', '全屏')
