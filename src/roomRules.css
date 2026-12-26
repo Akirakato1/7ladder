@@ -27,16 +27,16 @@
   color: #142f27; background: #ffdc96; box-shadow: 0 1px 4px #011e1a59;
 }
 .room-rules .auto-seven { gap: .46em; min-height: max(42px,2.2em) }
-.auto-seven span {
-  width: 2.46em; height: 1.42em; padding: .18em; border-radius: 2em;
+:is(.auto-seven,.vibration-switch) span {
+  flex: none; width: 2.46em; height: 1.42em; padding: .18em; border-radius: 2em;
   background: #001c18b0; box-shadow: inset 0 0 0 1px #fff6;
 }
-.auto-seven span::after {
+:is(.auto-seven,.vibration-switch) span::after {
   content: ''; display: block; width: 1.06em; height: 1.06em;
   background: #fff7e2; border-radius: 50%; transition: transform .18s;
 }
-.auto-seven[aria-checked="true"] span { background: #f9d284; box-shadow: none }
-.auto-seven[aria-checked="true"] span::after { transform: translateX(1.04em); background: #103d32 }
+:is(.auto-seven,.vibration-switch)[aria-checked="true"] span { background: #f9d284; box-shadow: none }
+:is(.auto-seven,.vibration-switch)[aria-checked="true"] span::after { transform: translateX(1.04em); background: #103d32 }
 .rules-label { display: none; color: var(--muted) }
 
 /* Leave the standings at full size by sharing the footer with the timer. */

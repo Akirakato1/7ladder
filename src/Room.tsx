@@ -9,6 +9,7 @@ import { RoomRules } from './RoomRules'
 import { exchangeRole, Game } from './Game'
 import Celebration from './Celebration'
 import { celebrationSounds } from './sound'
+import { VibrationSwitch } from './vibration'
 import { warmSevens } from './table/tile'
 import { t, translateError } from './i18n'
 
@@ -124,6 +125,7 @@ function Manage({ room, send, close }: RoomProps & { close: () => void }) {
       <button className="text-action" onClick={() => setAction(undefined)}>{t('Cancel', 'キャンセル', '取消')}</button>
     </div> : <div className="manage">
       <div className="mobile-audio">{t('Sound effects', '効果音', '音效')} <SoundSwitch/></div>
+      {room.me && <VibrationSwitch/>}
       <CopyLink href={'/board/' + room.code}>{t('Copy board link', '場のリンクをコピー', '复制牌桌链接')}</CopyLink>
       {inLobby && <CopyLink href={'/join/' + room.code}>{copyInvite()}</CopyLink>}
       {room.me && <a className="text-action" href={'/board/' + room.code} target="_blank" rel="noreferrer"><Monitor/>{t('Open board in new tab', '新しいタブで場を開く', '在新标签页打开牌桌')}</a>}

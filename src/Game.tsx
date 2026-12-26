@@ -1,5 +1,5 @@
 import { memo, useEffect, useState } from 'react'
-import { Check, ChevronRight, Eye, EyeOff, HandHelping, Hourglass, Layers3, Trophy, WifiOff, X } from 'lucide-react'
+import { ArrowRight, Check, ChevronRight, Eye, EyeOff, HandHelping, Hourglass, Layers3, Trophy, WifiOff, X } from 'lucide-react'
 import { JOKER, MIN_SEATS, type RoomView } from '../shared/protocol'
 import type { RoomProps } from './Room'
 import { Countdown } from './ui'
@@ -217,7 +217,7 @@ function headline(room: RoomView) {
   if (room.paused) return t('Game paused', '一時停止中', '游戏已暂停')
   if (room.phase === 'sevens') return t('Place the sevens', '7を出しましょう', '请打出7')
   if (room.request) {
-    if (room.me?.id === room.request.giverId) return t('Give a card', '1枚渡しましょう', '请给一张牌')
+    if (room.me?.id === room.request.giverId) return t('Give a card', '1枚渡す', '请给一张牌')
     if (room.me?.id === room.request.askerId) return t('Waiting for a card', 'カード待ち', '等待对方给牌')
     return t('Card requested', 'カード待ち', '有人要牌')
   }
@@ -254,10 +254,20 @@ function updateText(room: RoomView) {
 function Status({ room, send, handOnly }: RoomProps & { handOnly: boolean }) {
   const mine = room.players.find(p => p.id === room.me?.id)
   const role = exchangeRole(room)
-  if (role) {
-    const Icon = role === 'giving' ? HandHelping : Hourglass
+  const recipient = role === 'giving' ? room.players.find(p => p.id === room.request?.askerId) : undefined
+  if (recipient) {
+    return <section className="round-status exchange-status" role="alert" aria-atomic="true">
+      <div className="give-banner">
+        <h2><HandHelping aria-hidden="true"/>{headline(room)}</h2>
+        <ArrowRight className="give-arrow" aria-hidden="true"/>
+        <span className="exchange-avatar"><Avatar avatar={recipient.avatar} mood="ask"/></span>
+        <bdi className="exchange-name">{recipient.name}</bdi>
+      </div>
+    </section>
+  }
+  if (role === 'waiting') {
     return <section className="round-status exchange-status" role="status" aria-atomic="true">
-      <h2><Icon aria-hidden="true"/>{headline(room)}</h2>
+      <h2><Hourglass aria-hidden="true"/>{headline(room)}</h2>
     </section>
   }
   if (handOnly) return <section className="round-status" aria-live="polite">

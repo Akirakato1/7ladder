@@ -16,6 +16,10 @@
 .manage { display: grid; gap: 6px; text-align: center }
 .manage h3 { margin-top: 8px; border-top: 1px solid var(--line); padding-top: 16px }
 .manage p { margin-bottom: 10px }
+.vibration-switch {
+  display: flex; justify-content: center; align-items: center; gap: .75em;
+  min-height: 44px; color: var(--muted); font-weight: 550;
+}
 .control-row { display: flex; gap: 8px; align-items: center; padding: 4px; min-height: 48px }
 .control-row strong { margin-right: auto }
 .control-row span { color: var(--muted) }

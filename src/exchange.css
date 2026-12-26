@@ -2,8 +2,8 @@
    keeps its normal view, including the shared table. */
 .player-game { transition: background-color .24s ease-out }
 .player-game[data-exchange] {
-  --accent: #ffda82;
-  --light: 255, 187, 59;
+  --accent: #ffb181;
+  --light: 255, 128, 72;
   background-color: #00100fd6;
 }
 .player-game[data-exchange="waiting"] {
@@ -34,6 +34,39 @@
   background: linear-gradient(to right, transparent, rgba(var(--light), .75));
 }
 .exchange-status h2::after { transform: rotate(180deg) }
+/* A private handoff has a recipient. Keep them beside the instruction
+   and leave the card gestures and the waiting player's view unchanged. */
+.give-banner {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  gap: .34em;
+  padding: .22em .74em;
+  border-radius: .6em;
+  color: #381e14;
+  background: linear-gradient(115deg, #ffcc98, #ff976c);
+  box-shadow: inset 0 0 0 1px #ffddaeaa, 0 .14em .8em #fa804340;
+  font-size: clamp(24px, 2.6vw, 43px);
+  line-height: 1.12;
+  animation: give-knock .52s ease-out;
+}
+[data-exchange] .game.personal .give-banner h2 {
+  color: inherit; text-shadow: none; animation: none; flex: none;
+  font: 850 1em/1.12 'DM Sans Variable', system-ui, sans-serif;
+  white-space: nowrap; letter-spacing: -.025em;
+}
+.give-banner h2::before, .give-banner h2::after { display: none }
+.give-banner .give-arrow { width: 1em; height: 1em; stroke-width: 2.7 }
+.give-banner .exchange-avatar { width: 1.13em; height: 1.13em; box-shadow: 0 0 0 1px #65270f59 }
+.give-banner .exchange-name {
+  color: inherit; font-weight: 760; font-size: .89em;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+@keyframes give-knock {
+  0% { transform: scale(.9) }
+  12%, 43% { transform: scale(1.045) }
+  30%, 100% { transform: scale(1) }
+}
 [data-exchange] .hand-rack::before {
   content: '';
   position: absolute;
@@ -47,7 +80,7 @@
 }
 [data-exchange="waiting"] .hand-paper { filter: brightness(.73) saturate(.82) }
 [data-exchange="giving"] .hand-card[aria-pressed=true] .hand-paper {
-  box-shadow: 0 0 0 3px #ffd167, 0 0 22px #ffc94bcc;
+  box-shadow: 0 0 0 3px var(--accent), 0 0 22px rgba(var(--light),.8);
 }
 /* The button covers only the exposed strip. Keep its lock centered on
    that strip even in a tightly stacked, two-row hand. */
@@ -88,9 +121,6 @@
   max-width: 100%;
 }
 .exchange-hint strong {
-  border-left: 1px solid rgba(var(--light),.55);
-  padding-left: .85em;
-  margin-left: .35em;
   color: var(--accent);
   font-weight: 800;
   text-wrap: balance;
@@ -120,7 +150,8 @@
   [data-exchange] .personal .hand-feedback { margin-top: 8px; min-height: 29px }
   .exchange-hint { font-size: clamp(14px, 2.15vmax, 20px) }
   [data-exchange] .personal:not(.collapsed) .exchange-hint { font-size: clamp(13px, 1.9vmax, 17px) }
-  .exchange-hint strong { margin-left: 0; padding-left: .55em }
+  .give-banner { font-size: clamp(17px, 2.95vmax, 30px); padding-block: .19em }
+  .personal:not(.collapsed) .give-banner { font-size: clamp(16px, 2.55vmax, 27px) }
   .exchange-name bdi { max-width: 15vmax }
   [data-exchange] .personal:not(.collapsed) .exchange-name bdi { max-width: 10vmax }
   [data-exchange] .personal .hand-space { min-height: 0 }

@@ -126,8 +126,8 @@ export default function Hand({ room, send, fullWidth }: RoomProps & { fullWidth:
   // Only the giver receives legal gifts. The server omits the sole
   // playable single unless it's the last card in the hand.
   const keepCard = giving && !room.paused ? cards.find(card => !match([card])) : undefined
-  const partner = request && !room.paused && (giving || waiting)
-    ? room.players.find(p => p.id === (giving ? request.askerId : request.giverId))
+  const giver = request && !room.paused && waiting
+    ? room.players.find(p => p.id === request.giverId)
     : undefined
   const playing = phase === 'playing' && !request && room.turnId === me.id
   const canAsk = me.canAsk && playing && !room.paused
@@ -370,15 +370,14 @@ export default function Hand({ room, send, fullWidth }: RoomProps & { fullWidth:
       </div>
     </div>
     <div className="hand-feedback" aria-live="polite" aria-atomic="true">
-      {partner ? <div className="exchange-hint">
-        <span className="exchange-avatar"><Avatar avatar={partner.avatar} mood={giving ? 'ask' : 'give'}/></span>
-        <span className="exchange-name"><bdi>{partner.name}</bdi>{giving
-          ? t(' needs a card', 'さんに渡します', ' 正在等你给牌')
-          : t(' is choosing a card', 'さんが選んでいます', ' 正在选牌')}</span>
-        {giving ? <strong>{selectedMove
+      {giving && !room.paused ? <div className="exchange-hint">
+        <strong>{selectedMove
           ? t('Tap again or flick up to give', 'もう一度タップか上にフリックで渡す', '再点一下或上滑送出')
           : t('Tap twice or flick up to give', '2回タップか上にフリックで渡す', '点两下或上滑送出')}</strong>
-          : <span className="waiting-dots" aria-hidden="true"><i/><i/><i/></span>}
+      </div> : giver ? <div className="exchange-hint">
+        <span className="exchange-avatar"><Avatar avatar={giver.avatar} mood="give"/></span>
+        <span className="exchange-name"><bdi>{giver.name}</bdi>{t(' is choosing a card', 'さんが選んでいます', ' 正在选牌')}</span>
+        <span className="waiting-dots" aria-hidden="true"><i/><i/><i/></span>
       </div> : <>
         {(!canAsk || askNote) && <span className={askNote ? 'play-hint' : undefined}>{hint()}</span>}
         {(canAsk || bluffLocked) && <button className={askNote ? 'secondary ask-option' : 'primary'}

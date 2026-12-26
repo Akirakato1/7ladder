@@ -2,6 +2,8 @@
 
 The game and replay share `table.wav`, a mono 48 kHz, 24-bit PCM WAV. The first user gesture unlocks audio and the browser decodes the file at the device's native rate. Each entry in `regions.json` lists the start and length in milliseconds for one or more takes. Short silent gaps keep adjacent edits separate. `createCueSequence` rotates through them independently for each action.
 
+The giver's alert layers two short wooden taps with softly decaying synthesized tones. Their attacks are 160 ms apart to match the two vibration pulses. The shared board keeps the quieter request cue.
+
 ## Recordings
 
 - [KevinHilt, playing_cards.aif](https://freesound.org/people/KevinHilt/sounds/196541/) provides the real paper slides, shuffle, card lifts and placements.

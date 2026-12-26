@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { CODE_PATTERN } from '../shared/protocol'
 import type { ClientMessage, RoomSettings, RoomView, ServerMessage } from '../shared/protocol'
-import { roomSounds } from './sound'
+import { cue, roomSounds } from './sound'
+import { vibrateOnRequest } from './vibration'
 
 interface Credentials {
   hostToken?: string
@@ -86,6 +87,26 @@ export async function joinRoom(code: string, name: string, avatar: string) {
   location.replace('/play/' + code)
 }
 
+// Resyncs and pause/resume keep the same round and step. Only signal the
+// current request, once, when its giver has the hand in the foreground.
+function useRequestAlert(room: RoomView | undefined) {
+  const lastAlert = useRef<string | null>(null)
+  const id = room?.phase === 'playing' && !room.paused && room.request && room.request.giverId === room.me?.id
+    ? [room.code, room.round, room.step].join('/') : null
+  useEffect(() => {
+    if (!id || lastAlert.current === id) return
+    function signal() {
+      if (document.hidden || lastAlert.current === id) return
+      lastAlert.current = id
+      vibrateOnRequest()
+      cue('giveAlert')
+    }
+    if (!document.hidden) return signal()
+    document.addEventListener('visibilitychange', signal)
+    return () => document.removeEventListener('visibilitychange', signal)
+  }, [id])
+}
+
 export function useRoom(code: string, playing: boolean) {
   const [room, setRoom] = useState<RoomView>()
   const [status, setStatus] = useState<'connecting' | 'online' | 'offline' | 'expired' | 'removed'>('connecting')
@@ -93,6 +114,7 @@ export function useRoom(code: string, playing: boolean) {
   const [clockOffset, setOffset] = useState(0)
   const socket = useRef<WebSocket | null>(null)
   const leaving = useRef(false)
+  useRequestAlert(status === 'online' ? room : undefined)
 
   useEffect(() => {
     let done = false

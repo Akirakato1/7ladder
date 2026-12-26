@@ -39,6 +39,8 @@ A custom photo is static. The browser center-crops and resizes the photo to a JP
 
 Use the speaker button to enable or mute effects. On small screens it is under **Room options**. Audio may need a tap on a newly opened board. Each device remembers its own mute preference. Web Audio plays a single local bank of edited paper and wood recordings. Repeated actions cycle through different takes. See [sound sources and formats](src/effects/SOURCES.md).
 
+When someone asks you for a card, the [**Give a card** banner](videos/giving-lock.png) shows their avatar and name. A [double knock](videos/give-alert.wav) and two short vibrations signal the request. Tap twice or flick up to give the card. On supported devices you can turn off **Vibrate on card requests** in **Room options** independently of sound. Keep your hand open in the foreground. [Safari on iPhone](https://caniuse.com/vibration) supports the visual and sound cues only.
+
 ## How to play
 
 1. **Deal.** The 52 regular cards and one joker go out one at a time in clockwise seat order. The first person to join starts the first deal. Later deals start with the previous winner, or the next clockwise player who voted yes if the winner sits out.

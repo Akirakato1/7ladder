@@ -130,7 +130,8 @@ export function roomSounds(before: RoomView, next: RoomView) {
     }
   }
   const changed = before.step !== next.step || dealt
-  if (changed && next.request && me !== next.request.askerId && (board || me === next.request.giverId)) cue('request')
+  // The giver gets a distinct alert on their private screen, even with the board open.
+  if (changed && board && next.request && me !== next.request.askerId && me !== next.request.giverId) cue('request')
   if (changed && next.lastGift && (board || me === next.lastGift.askerId)) cue('receive')
   if (next.phase === 'finished' && before.phase !== 'finished') {
     cue('shuffle', slide + 60)
