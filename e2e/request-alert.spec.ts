@@ -53,7 +53,13 @@ async function openHand(page: Page, support: 'enabled' | 'missing' | 'blocked' =
     sync = () => socket.send(JSON.stringify({ type: 'state', room: state, now: Date.now() }))
     socket.onMessage(sync)
   })
+  // A cold CDN fetch can exceed the game's stale-cue cutoff. Let the bank
+  // preload before the first gesture, as it does in the actual lobby.
+  const bank = page.waitForResponse(response => response.url().endsWith('.wav'))
   await page.goto('/play/TEST')
+  const response = await bank
+  expect(response.ok()).toBe(true)
+  await response.finished()
   await page.getByRole('button', { name: 'Sort' }).click()
   await expect.poll(() => page.evaluate(() => window.requestProbe.offsets.length)).toBeGreaterThan(0)
   function advance(request: CardRequest | null) {
