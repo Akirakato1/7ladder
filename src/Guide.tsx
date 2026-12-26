@@ -147,9 +147,9 @@ function Modes() {
         '无牌可出就要牌，刚唬过牌也一样。'
       )}</p></li>
       <li><LockKeyhole/><p>{t(
-        'If only one card can be played on its own, keep it.',
-        '単独で出せる札が1枚だけなら、その札は残します。',
-        '只有一张牌能单出时，必须留着它。'
+        'You can’t give away your only playable card.',
+        '出せる札が1枚だけなら、その札は渡せません。',
+        '不能送出手里唯一能单出的牌。'
       )}</p></li>
       <li><CircleCheck/><p>{t(
         'You can always give your last card, even a bomb.',
