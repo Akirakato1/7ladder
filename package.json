@@ -1,0 +1,43 @@
+{
+  "name": "7ladder",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "npm run build && wrangler dev --ip 127.0.0.1 --port 8787 --show-interactive-dev-session=false",
+    "dev:lan": "npm run build && node scripts/lan.mjs",
+    "ui": "vite",
+    "check": "tsc --noEmit && tsc --noEmit -p server.tsconfig.json",
+    "build": "vite build",
+    "test": "tsx --test tests/*.test.ts",
+    "test:e2e": "playwright test",
+    "test:rooms": "node scripts/test-rooms.mjs",
+    "test:four": "node scripts/test-four.mjs",
+    "auth:cloudflare": "wrangler auth create 7ladder --scopes account:read user:read workers:write workers_scripts:write workers_routes:write pages:write --browser=true",
+    "deploy:worker": "wrangler deploy --profile 7ladder",
+    "deploy:pages": "wrangler pages deploy --cwd pages --project-name 7ladder --branch master --profile 7ladder",
+    "deploy": "npm run check && npm test && npm run build && npm run deploy:worker && npm run deploy:pages"
+  },
+  "dependencies": {
+    "@fontsource-variable/dm-sans": "^5.2.5",
+    "@fontsource/dm-serif-display": "^5.2.5",
+    "lucide-react": "^0.555.0",
+    "qrcode.react": "^4.2.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "three": "^0.182.0"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261104.1",
+    "@playwright/test": "^1.56.0",
+    "@types/node": "^22.19.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@types/three": "^0.182.0",
+    "node": "^22.22.0",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.0",
+    "wrangler": "^4.75.0"
+  }
+}

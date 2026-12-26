@@ -1,0 +1,201 @@
+.room.in-game.celebrating { padding: 0 }
+.celebration {
+  --h: 1vh;
+  --medal: min(50vw, 33 * var(--h));
+  --name: min(15vw, 10 * var(--h));
+  --column: 100%;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: max(22px, 4 * var(--h)) 5vw;
+  isolation: isolate;
+  overflow: hidden;
+  position: relative;
+  text-align: center;
+  background: radial-gradient(ellipse at 50% 40%, #ffdd7a2e, transparent 57%);
+}
+@supports (height: 1dvh) { .celebration { --h: 1dvh } }
+.celebration::before {
+  position: absolute;
+  inset: 0;
+  content: '';
+  z-index: -2;
+  background: repeating-conic-gradient(from 0deg at 50% 41%, #ffe99c17 0deg 6deg, transparent 6deg 15deg);
+  -webkit-mask-image: radial-gradient(ellipse at 50% 41%, black, transparent 68%);
+  mask-image: radial-gradient(ellipse at 50% 41%, black, transparent 68%);
+}
+.celebration h1 {
+  color: #ffdc8b;
+  font-size: min(10vw, 6.7 * var(--h));
+  line-height: 1.1;
+  display: flex;
+  align-items: center;
+  gap: .42em;
+  text-shadow: 0 2px 7px #08251c;
+}
+.celebration h1::before, .celebration h1::after {
+  content: '';
+  width: min(12vw, 2.5em);
+  height: .32em;
+  background: linear-gradient(to right, transparent, #ffda84);
+  clip-path: polygon(0 46%, 85% 46%, 92% 0, 100% 50%, 92% 100%, 85% 54%, 0 54%);
+}
+.celebration h1::after { transform: rotate(180deg) }
+.champions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  width: 100%;
+  row-gap: calc(1.5 * var(--h));
+  margin-top: calc(3.5 * var(--h));
+}
+.champion {
+  width: var(--column);
+  min-width: 0;
+  padding-inline: 1%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.champion-medal {
+  position: relative;
+  height: var(--medal);
+  width: var(--medal);
+  margin: calc(.26 * var(--medal)) 0 calc(.06 * var(--medal));
+  padding: calc(.035 * var(--medal));
+  border-radius: 50%;
+  background: linear-gradient(130deg, #e6a857 5%, #fff4b3 34%, #cd8e32 72%, #ffe297);
+  box-shadow: 0 0 0 1px #ffe9a6, 0 4px 0 #7b451c, 0 8px 16px #002d23a1, 0 0 42px #ffcd6f63;
+  animation: medal-arrive .65s cubic-bezier(.19,.99,.27,1.32) both;
+}
+.champion-medal :is(.pet-face,.pet-photo) { box-shadow: 0 0 0 2px #8b4e24 }
+.champion-ornament {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  color: #ffda7c;
+  filter: drop-shadow(0 2px 1px #462c2370);
+}
+.champion-crown, .champion-star { transform-box: fill-box; transform-origin: center }
+.champion-crown { animation: crown-float 3.3s ease-in-out infinite }
+.champion-star { animation: winner-glint 1.9s ease-in-out infinite }
+.champion-ornament > g:nth-child(2) .champion-star { animation-delay: -.7s }
+.champion .champion-name {
+  width: 100%;
+  display: block;
+  font-size: var(--name);
+  line-height: calc(1.18 * var(--name));
+  color: #fff8e0;
+  white-space: nowrap;
+  text-shadow: 0 .035em 0 #a87939, 0 .07em 0 #062920, 0 .11em .18em #001914a8;
+}
+.champion-name.two-lines {
+  line-height: calc(.59 * var(--name));
+  white-space: normal;
+  word-break: break-all;
+  text-wrap: balance;
+}
+.champion-score {
+  display: flex;
+  align-items: center;
+  gap: .36em;
+  margin-block: calc(1.3 * var(--h)) calc(4 * var(--h));
+  font-size: min(7vw, 4.5 * var(--h));
+  line-height: 1.12;
+  font-weight: 650;
+  color: #ffe09e;
+  text-shadow: 0 2px 6px #072019;
+}
+.champion-score strong { font-size: 1.38em; letter-spacing: -.035em }
+.champion-score svg { width: 1.12em; height: 1.12em; fill: #fbd68536 }
+.celebration .celebration-home {
+  font-size: clamp(16px, min(5vw, 3 * var(--h)), 64px);
+  min-height: 42px;
+  padding: .52em 1.45em;
+  border-radius: .6em;
+  gap: .48em;
+}
+.celebration .celebration-home svg { width: 1.15em; height: 1.15em }
+
+/* Tied leaders have identical medals, with a single shared points total. */
+.celebration[data-winners="2"] { --column: 50%; --medal: min(28vw, 32 * var(--h)); --name: min(10vw, 8 * var(--h)) }
+.celebration[data-winners="3"] { --column: 33.3%; --medal: min(19vw, 31 * var(--h)); --name: min(8vw, 7 * var(--h)) }
+.celebration:is([data-winners="4"],[data-winners="5"],[data-winners="6"]) {
+  --column: 33.3%;
+  --medal: min(19vw, 16 * var(--h));
+  --name: min(6.3vw, 4.7 * var(--h));
+}
+.celebration[data-winners="4"] { --column: 50% }
+@media (max-aspect-ratio: 4/5) {
+  .celebration h1 { font-size: min(8.5vw, 6.7 * var(--h)); white-space: nowrap }
+  .celebration h1::before, .celebration h1::after { width: 8vw }
+  .celebration[data-winners="2"] { --column: 100%; --medal: min(34vw, 16 * var(--h)); --name: min(9vw, 5 * var(--h)) }
+  .celebration:is([data-winners="3"],[data-winners="4"]) {
+    --column: 50%; --medal: min(26vw, 16 * var(--h)); --name: min(8vw, 4.8 * var(--h));
+  }
+  .celebration:is([data-winners="5"],[data-winners="6"]) {
+    --column: 50%; --medal: min(25vw, 10.5 * var(--h)); --name: min(7vw, 3.5 * var(--h));
+  }
+}
+@media (max-height: 450px) {
+  .celebration { padding-block: 15px }
+  .champions { margin-top: var(--h); row-gap: 0 }
+  .champion-score { margin-block: var(--h) calc(2 * var(--h)) }
+}
+
+.party-popper {
+  --beat: 0s;
+  position: absolute;
+  bottom: 12%;
+  left: 12%;
+  z-index: -1;
+  width: 0; height: 0;
+  pointer-events: none;
+}
+.party-popper.right { left: 88%; transform: scaleX(-1); --beat: -1.8s }
+.party-popper svg {
+  position: absolute;
+  width: min(15vw, 19vh);
+  transform-origin: 67% 32%;
+  transform: translate(-67%, -32%);
+  animation: popper-kick 3.6s var(--beat) infinite;
+}
+.party-popper span {
+  position: absolute;
+  animation: paper-drift 3.6s calc(var(--beat) + var(--delay)) linear infinite;
+}
+.party-popper i {
+  display: block;
+  width: clamp(5px, 1.3vmin, 26px);
+  height: clamp(9px, 2.1vmin, 42px);
+  background: var(--paper);
+  border-radius: 12%;
+  animation: paper-flutter 3.6s calc(var(--beat) + var(--delay)) infinite;
+}
+.party-popper span:nth-child(3n) i { height: 3.5vmin; width: .68vmin }
+.party-popper span:nth-child(5n) i { border-radius: 100%; width: 1.4vmin; height: 1.4vmin }
+@keyframes medal-arrive { from { opacity: 0; transform: scale(.75) translateY(10%) } }
+@keyframes crown-float { 50% { transform: translateY(-9%) rotate(-4deg) } }
+@keyframes winner-glint { 0%,100% { transform: scale(.55) } 50% { transform: scale(1.22) rotate(35deg) } }
+@keyframes popper-kick {
+  4% { transform: translate(-71%, -27%) rotate(-6deg) scale(.93) }
+  13% { transform: translate(-67%, -32%) }
+}
+@keyframes paper-drift {
+  0% { transform: translateX(0); opacity: 1; animation-timing-function: cubic-bezier(.16,.47,.34,.83) }
+  76% { opacity: .9 }
+  93%, 100% { transform: translateX(var(--drift)); opacity: 0 }
+}
+@keyframes paper-flutter {
+  0% { transform: translateY(0); animation-timing-function: cubic-bezier(.18,.61,.57,1) }
+  30% { transform: translateY(var(--rise)) rotate(calc(.53 * var(--spin))) rotateY(190deg); animation-timing-function: cubic-bezier(.46,0,.72,.58) }
+  94%,100% { transform: translateY(16vh) rotate(var(--spin)) rotateY(585deg) }
+}
+@media (prefers-reduced-motion: reduce) {
+  .party-popper span { transform: translateX(var(--drift)) }
+  .party-popper i { transform: translateY(var(--rise)) rotate(var(--spin)); opacity: .68 }
+}

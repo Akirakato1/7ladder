@@ -1,0 +1,150 @@
+/* The same pair of controls travels from room creation to the lobby and
+   the next deal. Only the host gets interactive controls. */
+.room-rules, .room-rules.summary > span, .mode-options, .room-rules button {
+  display: flex; justify-content: center; align-items: center;
+}
+.room-rules {
+  gap: 1em;
+  white-space: nowrap;
+  font-weight: 650;
+  line-height: 1.2;
+  min-width: 0;
+}
+.room-rules.summary { color: var(--gold); min-height: 1.75em; gap: .75em }
+.room-rules.summary > span { gap: .32em }
+.room-rules.summary > span + span { border-left: 1px solid #ffffff4a; padding-left: .75em }
+.room-rules svg { width: 1.12em; height: 1.12em }
+.mode-options {
+  background: #001f1bbf; padding: .16em;
+  border-radius: .72em; border: 1px solid #ffedbc38;
+}
+.mode-options button {
+  min-height: max(38px, 2.05em); padding: .28em .66em;
+  border-radius: .55em; gap: .35em; color: #d0e5db;
+}
+.mode-options button:hover { background: #ffffff16 }
+.mode-options button[aria-pressed="true"] {
+  color: #142f27; background: #ffdc96; box-shadow: 0 1px 4px #011e1a59;
+}
+.room-rules .auto-seven { gap: .46em; min-height: max(42px,2.2em) }
+.auto-seven span {
+  width: 2.46em; height: 1.42em; padding: .18em; border-radius: 2em;
+  background: #001c18b0; box-shadow: inset 0 0 0 1px #fff6;
+}
+.auto-seven span::after {
+  content: ''; display: block; width: 1.06em; height: 1.06em;
+  background: #fff7e2; border-radius: 50%; transition: transform .18s;
+}
+.auto-seven[aria-checked="true"] span { background: #f9d284; box-shadow: none }
+.auto-seven[aria-checked="true"] span::after { transform: translateX(1.04em); background: #103d32 }
+.rules-label { display: none; color: var(--muted) }
+
+/* Leave the standings at full size by sharing the footer with the timer. */
+@media (min-width: 541px) and (orientation: landscape) {
+  .results:not(.voting) .rematch {
+    flex-direction: row-reverse; justify-content: space-between; gap: .65em;
+  }
+  .results:not(.voting) .room-rules { font-size: max(14px, .78em) }
+  .results:not(.voting) .vote-status { white-space: nowrap }
+  .results:not(.voting) .deal-clock { font-size: 1em }
+}
+@media (min-width: 1050px) and (min-height: 600px) and (orientation: landscape) {
+  .results:not(.voting) .rules-label { display: inline }
+}
+.results.voting .room-rules.editable { flex-wrap: wrap; gap: .2em 1em }
+.results.voting .room-rules { font-size: .94em }
+@media (max-height: 540px), (max-width: 540px) {
+  .rematch .room-rules { font-size: 14px }
+  .results.voting .room-rules { font-size: 14px }
+  .voting .rematch:has(.editable) { gap: 5px }
+  .voting .editable button { min-height: 34px }
+  .voting .rematch:has(.editable) .vote-status + p { display: none }
+  .results:not(.voting) .score-title { width: 100% }
+}
+@media (orientation: landscape) and (max-height: 540px) {
+  .results:not(.voting) {
+    display: grid; grid-template-rows: auto minmax(0, 1fr) auto;
+    max-height: calc(100dvh - var(--insets) - 88px); gap: 4px; padding: 0;
+  }
+  .results:not(.voting) .score-sheet { margin: 0; max-height: 100% }
+  .results:not(.voting) .score-title .eyebrow { display: none }
+  .results:not(.voting) .score-sheet td { line-height: 1.12; padding-block: 2px }
+  .results:not(.voting) .score-portrait { width: 20px; height: 20px }
+  .results:not(.voting) .score-sheet th { padding-block: 3px }
+  .results:not(.voting) .room-rules { flex-wrap: nowrap }
+  .results:not(.voting) .vote-status { margin: 0 }
+  .results:not(.voting) .deal-clock { font-size: 16px }
+}
+@media (orientation: landscape) and (max-height: 355px) {
+  .results:not(.voting) .score-sheet td { padding-block: 1px }
+  .results:not(.voting) .score-portrait { width: 18px; height: 18px }
+  .results:not(.voting) .score-sheet th { padding-block: 2px }
+  .lobby:not(.seated) { --space: 4px; --row: 34px }
+  .lobby:not(.seated) .roster { padding-block: 6px }
+  .lobby:not(.seated) .lobby-note { font-size: 13px }
+  .lobby:not(.seated) .room-rules button { min-height: 30px }
+  .lobby:not(.seated) .lobby-actions > * { min-height: 36px; font-size: 14px }
+}
+@media (min-height: 341px) and (max-height: 380px), (orientation: portrait) and (min-width: 341px) and (max-width: 380px) {
+  .voting .score-sheet td { padding-block: 4px }
+  .voting .score-sheet td:nth-child(2) { padding-block: 3px }
+}
+@media (max-width: 950px), (max-height: 580px) {
+  .room-rules.editable { gap: .72em; font-size: 15px }
+  .mode-options button { padding-inline: .5em }
+  .room-rules.editable .mode-options svg { display: none }
+  .table-sidebar > .eyebrow { letter-spacing: .085em }
+}
+@media (max-width: 720px), (max-height: 415px) {
+  .lobby-controls .room-rules.editable { font-size: 14px; gap: .55em }
+  .room-rules.editable .mode-options button { padding-inline: .36em }
+}
+@media (max-width: 380px), (max-width: 720px) and (orientation: landscape) {
+  .room-rules.editable { flex-wrap: wrap; gap: .12em .5em }
+  .room-rules.editable .mode-options button { padding-inline: .33em }
+  .results.voting .room-rules.summary { font-size: 13px; gap: .45em }
+  .voting .room-rules.summary svg { display: none }
+}
+
+/* Give hosts the same controls before the room code has been issued. */
+.home > dialog:not(.wide) { width: min(92vw, 28em); font-size: var(--entry-size) }
+.create-form .stepper { font-size: 1.14em }
+.create-form .stepper .icon { width: max(44px,2em); height: max(44px,2em) }
+.create-form .stepper svg { width: 1.18em; height: 1.18em }
+.create-form .segmented button, .dialog-body .create-form p { font-size: .95em }
+.create-form .primary { font-size: 1.12em; min-height: 2.6em }
+.create-rules { border-block: 1px solid var(--line); padding: .85em 0 }
+.create-rules .room-rules { justify-content: space-between }
+.create-rules p { margin-top: .55em }
+.dialog-body .create-form p { line-height: 1.35 }
+.dialog-body .create-form { gap: .9em }
+@media (min-width: 651px) and (min-height: 581px) {
+  .home > dialog:not(.wide) .dialog-body h2 { font-size: 1.86em; margin: .23em 0 .45em }
+  .home > dialog:not(.wide) .dialog-body { padding: 1.2em 1.45em }
+}
+@media (max-width: 420px) {
+  .home > dialog:not(.wide) .dialog-body { padding-inline: 16px }
+  .create-rules .room-rules { font-size: 15px }
+}
+@media (max-width: 360px) {
+  .home > dialog:not(.wide) .dialog-body { padding-block: 20px }
+  .home > dialog:not(.wide) h2 { margin-block: 10px 16px }
+  .home > dialog:not(.wide) .suits { display: none }
+  .dialog-body .create-form { gap: .58em }
+  .create-rules { padding-block: .52em }
+  .create-rules .room-rules { font-size: 14px }
+}
+@media (max-height: 580px) and (min-width: 550px) {
+  .home > dialog:not(.wide) { width: min(90vw, 48em); max-height: calc(100dvh - 12px) }
+  .dialog-body .create-form { grid-template-columns: 1fr 1.15fr; gap: .6em 1em }
+  .create-form .segmented, .create-form .stepper { grid-column: 1 }
+  .create-form .create-rules { grid-area: 1 / 2 / 3 / 3; border: none; padding: 0 }
+  .create-form > p { grid-column: 1 / -1 }
+  .create-form .primary { grid-column: 1 / -1; min-height: 43px; padding: .32em }
+  .create-form .stepper { font-size: 1em; gap: .25em }
+}
+@media (max-height: 355px) and (min-width: 550px) {
+  .home > dialog:not(.wide) .dialog-body { padding-block: 10px }
+  .dialog-body .create-form { font-size: 15px; gap: .4em 1em }
+  .create-form .stepper strong { white-space: nowrap }
+}

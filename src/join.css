@@ -1,0 +1,148 @@
+/* Scale the controls people use to get to a seat along with the board. */
+.home { --entry-size: clamp(17px, min(3.5vw, 2.2vh), 26px) }
+.home-actions { width: min(100%, calc(29 * var(--entry-size))) }
+.home-actions > * {
+  font-size: calc(1.2 * var(--entry-size));
+  min-height: 2.92em;
+  border-radius: .65em;
+}
+.home-main > :is(.text-action,.copy) { font-size: var(--entry-size); min-height: 2.4em }
+.home-main :is(button,a) svg { width: 1.18em; height: 1.18em }
+.home .navigation > :is(.utility,.icon), .home .navigation .language-menu > .icon {
+  font-size: var(--entry-size);
+  height: max(44px, 2.25em);
+}
+.home .navigation .icon { width: max(44px, 2.25em) }
+.home .navigation :is(.icon,.utility) svg { width: 1.18em; height: 1.18em }
+.home .language-list { width: 9.5em; font-size: var(--entry-size) }
+.home .language-list button { font-size: 1em; min-height: max(44px, 2.4em) }
+.home .language-list svg { width: 1.1em; height: 1.1em }
+@media (max-width: 650px) and (orientation: portrait) {
+  .home-actions { width: min(85vw, 390px) }
+  .home .navigation { padding-top: clamp(28px, 4.5vh, 41px) }
+}
+@media (orientation: portrait) and (max-height: 720px) {
+  .home { padding-block: 80px 32px }
+  .home .fan { width: min(89vw, 46vh) }
+  .home-main .suits { margin: 2.6vh 0 3.4vh }
+  .home-actions { gap: 12px }
+  .home-actions > * { min-height: 54px }
+  .home-main > .text-action { margin-top: 8px }
+}
+@media (min-width: 550px) and (orientation: landscape) {
+  .home { --entry-size: clamp(17px, min(1.68vw, 3vh), 62px) }
+  .home-actions { width: min(76vw, calc(28 * var(--entry-size))); gap: var(--entry-size) }
+  .home-actions > * { min-height: max(46px, 2.6em) }
+  .home-main > .text-action { margin-top: min(2vh, 1em) }
+}
+@media (orientation: landscape) and (min-height: 581px) {
+  .home { padding-block: min(12vh, 98px) min(6vh, 66px) }
+  .home .navigation { padding-top: 4.4vh }
+  .home .fan { width: min(62vh, 70vw, 586px) }
+  .home-main .suits { margin: 3vh 0 4vh }
+}
+@media (orientation: landscape) and (max-height: 580px) {
+  .home { padding-block: 7vh 6vh }
+  .home-main .suits { margin: 2vh 0 3vh }
+  .home-actions > * { min-height: 46px; padding: 6px }
+}
+@media (min-width: 1300px) and (min-height: 930px) {
+  .home .navigation { padding-top: 4vh }
+  .home .fan { width: min(56vh, 72vw) }
+  .home h1 { font-size: min(12vh, 15vw) }
+  .home-main .suits svg { width: 1.9vh; height: 2vh }
+}
+
+/* One column on upright phones and tablets. Keep the globe and close
+   targets large even when the title area has to be compact. */
+dialog.wide {
+  --space: min(1em, 2.25vh);
+  font-size: var(--entry-size);
+  width: min(26em, 100% - 24px);
+  max-width: calc(100% - 24px);
+  max-height: calc(100vh - 20px);
+  max-height: calc(100dvh - 20px);
+  border-radius: 1.25em;
+}
+.wide .dialog-body {
+  padding: 1.5em clamp(14px, 5vw, 1.65em) 1.2em;
+  border-radius: inherit;
+}
+.wide .dialog-body > .language-menu { top: .65em; left: .65em }
+.wide .dialog-body .close { top: .65em; right: .65em }
+.wide .dialog-body .icon {
+  width: max(44px, 2.15em); height: max(44px, 2.15em); font-size: 1em;
+}
+.wide .icon svg { width: 1.36em; height: 1.36em }
+.wide .suits { gap: .45em }
+.wide .suits svg { width: .9em; height: .95em }
+.wide .suits::before, .wide .suits::after { width: 2.4em }
+.wide .dialog-body h2 { font-size: 2.12em; margin: .32em 0 .56em }
+.wide .dialog-body form { gap: var(--space) }
+.wide .dialog-body label, .wide .picker-title { font-size: 1em; gap: .32em; min-width: 0 }
+.wide .dialog-body input {
+  font-size: 1.14em; padding: .55em .72em;
+  min-height: 2.75em; border-radius: .55em;
+}
+.wide .dialog-body .code-input {
+  font-size: 1.75em; padding: .22em .12em .22em .4em;
+  min-height: 2em; border-radius: .36em;
+}
+.wide .picker-title { margin-bottom: .38em; align-items: center; gap: .55em; white-space: nowrap }
+.wide .picker-title span { margin-left: auto; text-align: right; white-space: normal; text-wrap: balance }
+.wide .picker-grid { gap: .5em .36em }
+.wide .picker-grid button { width: 100%; padding: .14em }
+.wide .picker-grid button[aria-pressed=true] { border-width: max(2px, .12em); transform: scale(1.05) }
+.picker .upload {
+  flex: none; display: grid; place-items: center;
+  width: max(44px, 2.25em); aspect-ratio: 1;
+  border: 1px dashed #fff5deaa; border-radius: 50%; background: #042d25;
+}
+.picker .upload[aria-pressed=true] { padding: 2px; border: 2px solid var(--gold) }
+.picker .upload:hover { border-color: var(--gold) }
+.picker .upload svg { width: 55%; height: 55% }
+.wide .dialog-body :is(p,.photo-note) { font-size: .94em }
+.wide .primary { font-size: 1.22em; min-height: 2.85em; border-radius: .62em; padding: .4em }
+.wide .text-action { font-size: 1.04em; min-height: 2.4em }
+.wide :is(.text-action,.primary) svg { width: 1.16em; height: 1.16em }
+
+/* In landscape the picker sits beside the two fields, leaving a full
+   row underneath for Join, the optional watch link, and any errors. */
+@media (min-width: 550px) and (orientation: landscape) {
+  dialog.wide { width: min(90vw, 45em) }
+  .wide .dialog-body form.join-form {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    column-gap: 1.75em;
+  }
+  .wide .join-form > label { grid-template-rows: auto 1fr }
+  .wide .join-form input { align-self: stretch }
+  .join-form .picker { grid-area: 1 / 2 / 3 / 3; align-self: center }
+  .join-form .picker-grid button { max-width: 5em }
+  .join-form > p, .join-form > .primary:last-child { grid-column: 1 / -1 }
+  .join-form > .primary:last-child { width: 55%; justify-self: center }
+  .wide form:not(.join-form) { max-width: 22em; margin-inline: auto }
+}
+@media (max-height: 750px) and (orientation: portrait) {
+  .wide .dialog-body { padding-block: 1em }
+  .wide .dialog-body h2 { font-size: min(8.6vw, 2em); margin: .24em 0 .48em }
+  .wide .dialog-body .suits { display: none }
+  dialog.wide { --space: min(1.6vh, .75em) }
+}
+@media (max-height: 580px) and (orientation: landscape) {
+  .wide .dialog-body { padding: .82em 1.3em }
+  .wide .dialog-body h2 { font-size: 1.82em; margin: 0 0 .4em }
+  .wide .dialog-body .close, .wide .dialog-body > .language-menu { top: .4em }
+  .wide .dialog-body label { gap: .18em }
+  .wide .dialog-body input { min-height: 2.35em; padding-block: .28em }
+  .wide .dialog-body .code-input { min-height: 1.85em; font-size: 1.5em; padding-block: .12em }
+  .join-form .picker-grid button { max-width: 18vh }
+  .wide .primary { min-height: 2.35em }
+}
+@media (max-height: 350px) and (orientation: landscape), (max-height: 600px) and (orientation: portrait) {
+  dialog.wide { --space: 6px }
+  .wide .dialog-body { padding-block: 10px }
+  .wide .dialog-body h2 { margin: 0 0 10px; font-size: 1.53em }
+  .wide .dialog-body input { min-height: 42px; padding-block: 5px }
+  .wide .primary { min-height: 44px; padding-block: 6px }
+  .wide .picker-title { gap: .32em; font-size: 15px }
+}

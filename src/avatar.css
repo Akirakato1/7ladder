@@ -1,0 +1,87 @@
+.pet-face, .pet-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  overflow: hidden;
+  user-select: none;
+  pointer-events: none;
+}
+
+.pet-face .pet-head { transform-origin: 50px 70px }
+.pet-face .pet-eyes { transform-origin: 50px 49px }
+.pet-face .pet-left, .pet-face .pet-right { transform-origin: 29px 84px }
+.pet-face .pet-thought { transform-origin: 77px 24px; transform: translate(-2px, 3px) }
+.pet-face .pet-card { transform-origin: 77px 69px }
+
+/* Keep each emotion readable in the still frame, including reduced motion. */
+.pet-face[data-mood="ask"] .pet-head { transform: rotate(-6deg) }
+.pet-face[data-mood="ask"] .pet-left,
+.pet-face[data-mood="ask"] .pet-right { transform: translate(9px, -4px) }
+.pet-face[data-mood="give"] .pet-right { transform: translate(5px, -6px) }
+.pet-face[data-mood="play"] .pet-card { transform-origin: 26px 29px }
+.pet-face[data-mood="play"] .pet-left { transform: translate(-6px, -20px) }
+.pet-face[data-mood="thinking"] .pet-head { transform: rotate(6deg) }
+.pet-face[data-mood="thinking"] .pet-left { transform: translate(13px, -6px) }
+.pet-face[data-mood="thinking"] .pet-glance { transform: translateY(-2px) }
+@media (prefers-reduced-motion: no-preference) {
+  .pet-face[data-mood="idle"] .pet-eyes { animation: pet-blink 5.4s var(--blink) infinite }
+  .pet-face[data-mood="ask"] .pet-head { animation: pet-plead 1s ease-in-out }
+  .pet-face[data-mood="ask"] .pet-left,
+  .pet-face[data-mood="ask"] .pet-right { animation: pet-beg .48s ease-in-out 2 }
+  .pet-face[data-mood="give"] .pet-head { animation: pet-nod .85s ease-in-out }
+  .pet-face[data-mood="give"] .pet-card { animation: pet-offer .85s ease-in-out }
+  .pet-face[data-mood="give"] .pet-right { animation: pet-reach .85s ease-in-out }
+  .pet-face[data-mood="play"] .pet-head { animation: pet-pop .8s ease-out }
+  .pet-face[data-mood="play"] .pet-left { animation: pet-toss .8s ease-out }
+  .pet-face[data-mood="play"] .pet-card { animation: pet-flight .8s ease-out }
+  .pet-face[data-mood="thinking"] .pet-left { animation: pet-ponder 1.6s ease-in-out infinite }
+  .pet-face[data-mood="thinking"] .pet-head { animation: pet-lean 2.5s ease-in-out infinite }
+  .pet-face[data-mood="thinking"] .pet-thought { animation: pet-question 1.6s ease-in-out infinite }
+}
+@keyframes pet-blink {
+  0%, 56%, 60%, 100% { transform: scaleY(1) }
+  58% { transform: scaleY(.08) }
+}
+@keyframes pet-plead {
+  0% { transform: rotate(0deg) }
+  35% { transform: translateY(3px) rotate(7deg) }
+  68% { transform: translateY(-2px) rotate(-10deg) }
+}
+@keyframes pet-beg {
+  50% { transform: translate(4px, -14px) scale(1.1) }
+}
+@keyframes pet-nod {
+  30% { transform: translateY(4px) rotate(-4deg) }
+  66% { transform: translateY(-2px) rotate(5deg) }
+}
+@keyframes pet-offer {
+  0% { transform: translate(-22px, 25px) rotate(-32deg) scale(.5) }
+  65% { transform: translate(3px, -9px) rotate(10deg) }
+}
+@keyframes pet-reach {
+  0% { transform: translate(14px, 6px) }
+  65% { transform: translate(0, -13px) }
+}
+@keyframes pet-pop {
+  15% { transform: scale(1.03, .91) }
+  43% { transform: translateY(-3px) rotate(7deg) }
+}
+@keyframes pet-toss {
+  0%, 17% { transform: translate(0, 0) }
+  45% { transform: translate(-9px, -32px) }
+}
+@keyframes pet-flight {
+  0%, 16% { transform: translate(23px, 53px) rotate(40deg) scale(.7) }
+  54% { transform: translate(5px, -10px) rotate(-12deg) }
+}
+@keyframes pet-ponder {
+  30%, 70% { transform: translate(18px, -11px) }
+}
+@keyframes pet-lean {
+  50% { transform: rotate(-5deg) }
+}
+@keyframes pet-question {
+  50% { transform: translate(-4px, 2px) rotate(9deg) scale(1.05) }
+}

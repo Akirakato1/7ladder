@@ -1,0 +1,136 @@
+/* Highlight only the two people exchanging a card. The rest of the room
+   keeps its normal view, including the shared table. */
+.player-game { transition: background-color .24s ease-out }
+.player-game[data-exchange] {
+  --accent: #ffda82;
+  --light: 255, 187, 59;
+  background-color: #00100fd6;
+}
+.player-game[data-exchange="waiting"] {
+  --accent: #90f4da;
+  --light: 65, 231, 200;
+}
+[data-exchange] :is(.game-controls, .hand-tools, .seat-list, .board-space),
+[data-exchange] .navigation:not(:focus-within) { opacity: .36; transition: opacity .2s }
+[data-exchange] :is(.game-controls, .hand-tools, .navigation):is(:hover, :focus-within) { opacity: 1 }
+[data-exchange] .private-hand { border-color: transparent }
+[data-exchange] .game.personal .exchange-status h2 {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .32em;
+  max-width: 100%;
+  margin: 0;
+  font-size: clamp(31px, 3.8vw, 58px);
+  color: var(--accent);
+  line-height: 1.12;
+  text-shadow: 0 2px 4px #031817, 0 0 22px rgba(var(--light),.34);
+  animation: exchange-arrive .32s ease-out;
+}
+.exchange-status h2 svg { width: .98em; height: .98em; stroke-width: 2.1 }
+.exchange-status h2::before, .exchange-status h2::after {
+  content: '';
+  width: min(5vw, 72px); height: 1px;
+  background: linear-gradient(to right, transparent, rgba(var(--light), .75));
+}
+.exchange-status h2::after { transform: rotate(180deg) }
+[data-exchange] .hand-rack::before {
+  content: '';
+  position: absolute;
+  inset: -5px calc(var(--hand-inset) - 5px) -7px;
+  border: 2px solid var(--accent);
+  border-radius: 15px;
+  pointer-events: none;
+  background-color: rgba(var(--light),.17);
+  box-shadow: 0 0 12px rgba(var(--light),.72), 0 0 32px rgba(var(--light),.42), 0 0 65px rgba(var(--light),.15);
+  animation: exchange-aura 2.5s ease-in-out infinite alternate;
+}
+[data-exchange="waiting"] .hand-paper { filter: brightness(.73) saturate(.82) }
+[data-exchange="giving"] .hand-card[aria-pressed=true] .hand-paper {
+  box-shadow: 0 0 0 3px #ffd167, 0 0 22px #ffc94bcc;
+}
+/* The button covers only the exposed strip. Keep its lock centered on
+   that strip even in a tightly stacked, two-row hand. */
+.hand-card[data-keep] .hand-paper canvas { filter: brightness(.64) }
+.hand-card[data-keep][data-drag] .hand-paper { box-shadow: 0 4px 14px #001c1baa }
+.gift-lock {
+  pointer-events: none;
+  position: absolute;
+  top: 74%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: auto; height: auto;
+  max-width: 80%; max-height: max(12px, 40%);
+  padding: clamp(1px, 4%, 2px);
+  color: var(--accent);
+  background: #11352d;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px var(--accent), 0 2px 4px #001c1b77;
+  stroke-width: 2.5;
+}
+[data-exchange] .personal .hand-feedback { margin-top: 24px; color: var(--accent) }
+[data-exchange="giving"] .personal .hand-feedback { flex-direction: column; gap: .3em }
+.keep-note {
+  color: #fff3d7;
+  font-size: clamp(13px, 1.2vmax, 19px);
+  font-weight: 550;
+  line-height: 1.22;
+  text-wrap: balance;
+}
+.keep-note svg { width: 1em; height: 1em; color: var(--accent); margin-right: .34em; vertical-align: -.12em }
+.exchange-hint {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: .48em;
+  font-size: clamp(17px, 1.45vw, 24px);
+  font-weight: 650;
+  line-height: 1.24;
+  max-width: 100%;
+}
+.exchange-hint strong {
+  border-left: 1px solid rgba(var(--light),.55);
+  padding-left: .85em;
+  margin-left: .35em;
+  color: var(--accent);
+  font-weight: 800;
+  text-wrap: balance;
+}
+.exchange-avatar {
+  width: 1.62em; height: 1.62em; flex: none;
+  border-radius: 50%; box-shadow: 0 0 0 1.5px var(--accent);
+}
+.exchange-name { min-width: 0; color: #fffaea; text-wrap: balance }
+.exchange-name bdi {
+  display: inline-block; vertical-align: bottom;
+  max-width: min(14vw, 10em);
+  white-space: nowrap; text-overflow: ellipsis; overflow: hidden;
+}
+.waiting-dots { display: flex; gap: .22em; align-self: center; margin-left: .15em }
+.waiting-dots i { width: .34em; height: .34em; border-radius: 50%; background: currentColor; animation: exchange-dot 1.5s ease-in-out infinite }
+.waiting-dots i:nth-child(2) { animation-delay: .18s }
+.waiting-dots i:nth-child(3) { animation-delay: .36s }
+@keyframes exchange-dot { 0%, 60%, 100% { opacity: .4 } 30% { opacity: 1; transform: translateY(-.22em) } }
+@keyframes exchange-aura { from { opacity: .68 } to { opacity: 1 } }
+@keyframes exchange-arrive { from { opacity: .2; transform: translateY(-5px) } }
+
+@media (max-width: 540px), (max-height: 540px) {
+  [data-exchange] .game.personal .exchange-status h2 { font-size: clamp(21px, 4vmax, 38px) }
+  [data-exchange] .game.personal:not(.collapsed) .exchange-status h2 { font-size: clamp(20px, 3.5vmax, 31px) }
+  .exchange-status h2::before, .exchange-status h2::after { width: 3.2vmax; flex-shrink: 3 }
+  [data-exchange] .personal .hand-feedback { margin-top: 8px; min-height: 29px }
+  .exchange-hint { font-size: clamp(14px, 2.15vmax, 20px) }
+  [data-exchange] .personal:not(.collapsed) .exchange-hint { font-size: clamp(13px, 1.9vmax, 17px) }
+  .exchange-hint strong { margin-left: 0; padding-left: .55em }
+  .exchange-name bdi { max-width: 15vmax }
+  [data-exchange] .personal:not(.collapsed) .exchange-name bdi { max-width: 10vmax }
+  [data-exchange] .personal .hand-space { min-height: 0 }
+}
+@media (max-width: 735px) and (max-height: 540px), (max-width: 540px) and (max-height: 735px) {
+  .exchange-status h2::before, .exchange-status h2::after { display: none }
+  [data-exchange] .game.personal.collapsed:not(.complete) .exchange-status { width: calc(100% - 218px); margin-right: 32px }
+  [data-exchange] .hand-tools { font-size: 12px }
+}
+@media (max-width: 340px), (max-height: 340px) {
+  [data-exchange] .personal .hand-feedback { margin-top: 7px; min-height: 22px }
+  .exchange-hint { font-size: 14px }
+}

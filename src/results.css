@@ -1,0 +1,156 @@
+.results { display: flex; flex-direction: column; align-items: center; gap: 15px; width: min(86vw, 720px); margin: auto; padding: 32px 0 12px; text-align: center }
+.score-title { min-width: 0; max-width: 100% }
+.score-title .eyebrow { margin-bottom: 9px }
+.rematch { display: flex; flex-direction: column; align-items: center; width: 100%; gap: inherit }
+.results h2 { max-width: 100%; font-size: clamp(32px, 4vw, 59px) }
+.results h2 bdi {
+  display: inline-block; vertical-align: bottom;
+  max-width: 51%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.score-sheet { width: 100%; border-radius: 18px; border: 1px solid var(--line); overflow: hidden; background: #062f29aa; margin: 10px 0 }
+.score-sheet table { width: 100%; table-layout: fixed; border-collapse: collapse }
+.score-sheet th, .score-sheet td { padding: 13px 4px; font-size: 17px }
+.score-sheet th { font-size: 13px; font-weight: 650; color: var(--muted); background: #001e1844 }
+.score-sheet th:first-child { width: 15% }
+.score-sheet th:nth-child(2), .score-sheet td:nth-child(2) { width: 31%; text-align: left }
+.score-sheet th:nth-child(3) { width: 13% }
+.score-sheet th:last-child { width: 17% }
+.score-sheet tbody tr { border-top: 1px solid #ffffff14 }
+.score-sheet .self { background: #ffdf8721 }
+.score-player { display: flex; align-items: center; gap: 10px }
+.score-player > span:last-child { display: flex; align-items: center; min-width: 0 }
+.score-portrait { width: 34px; height: 34px; flex: none }
+.score-sheet td:nth-child(2) { padding-block: 8px }
+.score-sheet small { color: var(--gold); margin-left: 8px; font-size: .8em; white-space: nowrap }
+.score-sheet strong { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 640 }
+.score-sheet td:last-child span { font-size: .9em; color: var(--muted) }
+.score-sheet b { color: #96e6b6 }
+.score-sheet .points { color: var(--muted); padding-left: 4px }
+.score-sheet .score-total { font-weight: 750; font-size: 1.15em }
+.score-sheet [data-rank="1"] { background-image: linear-gradient(100deg,#ffce6a24,#ffce6a06) }
+.score-sheet [data-rank="1"] :is(td:first-child,.score-total) { color: var(--gold); font-weight: 750 }
+.score-sheet .leader-trophy { width: 1.15em; height: 1.15em; margin: -3px .3em 0 0; fill: #f8c76236 }
+.vote-bar { display: grid; grid-template-columns: 1fr 1fr; width: min(100%, 395px); gap: 12px }
+.results .vote-status { color: #fff3d8; font-weight: 650; margin-top: 5px; font-size: 18px }
+.results .vote-status + p { font-size: 15px; max-width: 400px }
+
+@media (max-width: 650px) {
+  .results { width: 89vw; gap: 10px }
+  .score-sheet { border-radius: 13px }
+  .score-sheet td, .score-sheet th { padding: 9px 3px; font-size: 14px }
+  .score-sheet th { font-size: 11px }
+  .score-sheet th:nth-child(2), .score-sheet td:nth-child(2) { width: 30% }
+  .score-sheet th:last-child { width: 18% }
+  .score-player { gap: 6px }
+  .score-portrait { width: 26px; height: 26px }
+  .score-player > span:last-child { display: block }
+  .score-sheet small { display: block; margin-left: 0 }
+  .results .vote-status + p { font-size: 14px }
+  .vote-bar > button { min-height: 46px }
+}
+@media (max-width: 540px), (max-height: 540px) {
+  .results { padding: 6px 0; gap: 6px; width: min(89%, 100% - 56px, 920px) }
+  .results.voting { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); column-gap: 3%; min-height: 0 }
+  .voting .rematch { grid-area: 1 / 2 / span 2 / 3; gap: 9px }
+  .score-title .eyebrow { margin-bottom: 4px }
+  .results h2 { font-size: 25px }
+  .results h2 bdi { max-width: min(42%, 100% - 9.7em) }
+  .results .eyebrow { font-size: 11px }
+  .score-sheet { margin: 2px 0 0; max-height: calc(var(--screen-height, 100dvh - var(--insets)) - 163px); overflow-y: auto; border-radius: 12px }
+  .score-sheet td { padding: 5px 2px; font-size: 14px }
+  .score-player { gap: 6px }
+  .score-portrait { width: 24px; height: 24px }
+  .score-sheet td:nth-child(2) { padding-block: 4px }
+  .score-sheet th { position: sticky; top: 0; padding: 6px 2px; font-size: 11px; background: #052e26 }
+  .score-sheet small { display: none }
+  .score-sheet .score-total { font-size: 16px }
+  .score-sheet .points { padding-left: 1px }
+  .score-sheet .leader-trophy { margin-right: .15em; width: 1em; height: 1em }
+  html:lang(zh) .score-sheet th:first-child { width: 19% }
+  html:lang(zh) .score-sheet th:nth-child(2) { width: 26% }
+  html:lang(zh) .score-sheet td:first-child { white-space: nowrap; font-size: 13px }
+  .results.voting .score-sheet { max-height: 100%; min-height: 0 }
+  .results.voting { grid-template-rows: auto minmax(0, 1fr) }
+  .results .vote-status { font-size: 15px }
+  .results .vote-status + p { font-size: 13px; line-height: 1.3 }
+  .vote-bar > button { min-height: 42px; padding: 8px; font-size: 16px; gap: 4px; white-space: nowrap }
+  .vote-bar > button svg { height: 1em; width: 1em }
+}
+@media (max-width: 340px), (max-height: 340px) {
+  .voting .rematch { gap: 5px }
+  .voting .rematch h3 { font-size: 15px }
+  .voting h2 { font-size: 21px }
+  .voting .score-sheet td, .voting .score-sheet th { line-height: 1.15; padding-block: 3px }
+  .voting .score-portrait { width: 20px; height: 20px }
+  .voting .score-sheet td:nth-child(2) { padding-block: 2px }
+  .voting .score-sheet .score-total { font-size: 14px }
+}
+
+/* The shared screen devotes its center to the standings, with a fixed
+   footer for the vote countdown. Phones retain their two-panel controls. */
+@media (min-width: 651px) and (min-height: 541px) and (orientation: landscape) {
+  .results {
+    display: grid;
+    width: min(83vw, 156vh);
+    height: calc(82vh - var(--insets));
+    height: calc(82dvh - var(--insets));
+    grid-template-columns: minmax(0,1fr);
+    grid-template-rows: auto minmax(0,1fr) minmax(8.8vh,auto);
+    gap: 1.7vh;
+    padding: 0;
+    font-size: max(16px, min(2.08vw, 3.7vh));
+  }
+  .results .score-title .eyebrow { font-size: .68em; margin-bottom: .28em }
+  .results h2 { font-size: 1.88em; line-height: 1.15 }
+  .results .score-sheet { height: 100%; margin: 0; border-radius: .77em; font-variant-numeric: tabular-nums }
+  .score-sheet table { height: 100% }
+  .score-sheet td, .score-sheet th { font-size: 1em; line-height: 1.18; padding: .14em .25em }
+  .score-sheet td:nth-child(2) { padding-block: .14em }
+  .score-sheet th { padding: .46em .25em; font-size: .73em; font-weight: 700; color: #d3e9de }
+  .score-sheet th:first-child { width: 14% }
+  .score-sheet th:nth-child(2), .score-sheet td:nth-child(2) { width: 34% }
+  .score-sheet .score-total { font-size: 1.28em }
+  .score-sheet small { font-size: .66em; margin-left: .55em }
+  .score-sheet .score-player { gap: .5em }
+  .score-sheet .score-portrait { width: 1.9em; height: 1.9em }
+  .score-sheet strong { font-weight: 690 }
+  .score-sheet td:last-child { font-weight: 680 }
+  .score-sheet td:last-child span { font-size: .82em }
+  .score-sheet .points { font-size: .87em; padding-left: .2em }
+  .results .vote-status { font-size: .95em; margin: 0; line-height: 1.25 }
+  .results .rematch { gap: .65em; justify-content: center }
+
+  .results.voting {
+    width: min(89vw, 158vh); height: calc(78vh - var(--insets));
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: 3vh 3vw;
+    font-size: max(14px, min(1.52vw, 2.7vh));
+  }
+  .voting .score-title { grid-column: 1 / -1 }
+  .voting .score-title .eyebrow { font-size: .84em }
+  .voting h2 { font-size: 2.16em }
+  .voting .receipt { font-size: .8em }
+  .voting .rematch h3 { font-size: 1.21em }
+  .voting .vote-status { font-size: 1.07em }
+  .voting .vote-status + p { font-size: .86em; line-height: 1.36; max-width: 20em }
+  .voting .vote-bar { width: 100%; gap: .65em }
+  .voting .vote-bar button { padding: .5em .65em; font-size: 1.08em; min-height: 2.36em; border-radius: .57em }
+  .voting .vote-bar svg { width: 1.08em; height: 1.08em }
+}
+@media (min-width: 651px) and (max-width: 820px) and (orientation: landscape) and (min-height: 541px) {
+  .results, .results.voting { width: 89vw; height: calc(76vh - var(--insets)) }
+  .results.voting { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr) }
+  .voting .score-sheet small { display: none }
+}
+@media (min-width: 651px) and (orientation: portrait) {
+  .results:not(.voting) { width: 89vw; gap: 2.5vh; padding: 0 }
+  .results:not(.voting) h2 { font-size: 5vw }
+  .results:not(.voting) :is(.eyebrow,th) { font-size: 1.9vw }
+  .results:not(.voting) :is(.vote-status,td) { font-size: 2.35vw }
+  .results:not(.voting) .score-sheet { margin: 0 }
+  .results:not(.voting) table { height: 51vh }
+  .results:not(.voting) .score-portrait { width: 2.1em; height: 2.1em }
+  .results:not(.voting) .score-sheet td { padding-block: .15em }
+  .results:not(.voting) .score-total { font-size: 2.8vw }
+}

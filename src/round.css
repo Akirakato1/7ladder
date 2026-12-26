@@ -1,0 +1,95 @@
+/* A constant line box keeps the voting buttons still as the number grows. */
+.deal-clock {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .8em;
+  font-weight: 750;
+  color: #fff4db;
+  line-height: 1.15;
+  vertical-align: middle;
+}
+.deal-clock[data-ending="true"] { color: #ffe3ae }
+.deal-clock b {
+  --tick: #8feac9;
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 1.24em;
+  height: 1.24em;
+  background: var(--tick);
+  border-radius: 50%;
+  font-family: 'DM Sans Variable', system-ui, sans-serif;
+  font-size: 1.52em;
+  font-weight: 900;
+  line-height: 1;
+  color: #082e29;
+  box-shadow: 0 0 0 .055em #021c18, 0 0 0 .09em var(--tick), 0 .1em .42em #011b1790;
+  animation: clock-tick .94s both;
+}
+.deal-clock [data-seconds="3"] { --tick: #ffdc80 }
+.deal-clock [data-seconds="2"] { --tick: #ffb26b }
+.deal-clock [data-seconds="1"] { --tick: #ff927f }
+.deal-clock b::after {
+  content: '';
+  position: absolute;
+  inset: -.1em;
+  border: .045em solid var(--tick);
+  border-radius: inherit;
+  opacity: 0;
+  pointer-events: none;
+  animation: clock-ring .75s ease-out;
+}
+@keyframes clock-tick {
+  0% { transform: scale(.72) }
+  15% { transform: scale(1.2) rotate(-7deg) }
+  24% { transform: scale(1.17) rotate(6deg) }
+  33% { transform: scale(1.13) rotate(-4deg) }
+  42% { transform: scale(1.1) rotate(2deg); background: var(--tick) }
+  56% { transform: scale(1.07); background: #fff3cc }
+  100% { transform: scale(1); background: var(--tick) }
+}
+@keyframes clock-ring {
+  0% { opacity: .75; transform: scale(.8) }
+  100% { opacity: 0; transform: scale(1.65) }
+}
+.lobby-note .deal-clock { font-size: clamp(19px,2.15vw,38px) }
+.results:not(.voting) .deal-clock { font-size: clamp(24px,min(2.4vw,4vh),70px) }
+.results .deal-clock { margin: .22em auto }
+@media (max-height: 540px), (max-width: 540px) {
+  .results .deal-clock { margin: 0; font-size: 15px }
+  .lobby-note .deal-clock { font-size: 17px }
+}
+@media (max-height: 340px), (max-width: 340px) {
+  .results .deal-clock { font-size: 13px }
+}
+.celebrating > .sound-switch {
+  position: absolute; z-index: 3;
+  top: max(22px, 4vmin);
+  right: max(26px, 5vmin);
+  background: #062e27c9;
+}
+
+/* Printed suit paths avoid platform-specific emoji and stay visible on felt. */
+.play-marks { white-space: nowrap }
+.card-mark {
+  display: inline-flex;
+  vertical-align: middle;
+  align-items: center;
+  justify-content: center;
+  gap: .11em;
+  margin: 0 .1em;
+  padding: .12em .27em;
+  border-radius: .19em;
+  font: 850 1.08em/1 'DM Sans Variable', system-ui, sans-serif;
+  letter-spacing: -.03em;
+  background: #fffaed;
+  color: #162333;
+  box-shadow: 0 .075em 0 #c4ae87, 0 .09em .21em #001a1660;
+}
+.card-mark svg { width: .89em; height: .89em }
+.card-mark[data-ink="red"] { color: #bf1f39 }
+.card-mark[data-ink="joker"] { background: #ffdb83; color: #673808 }
+.last-play .play-marks { display: inline-block; margin: .25em 0 .1em }
+.last-play .card-mark { font-size: 1.2em }

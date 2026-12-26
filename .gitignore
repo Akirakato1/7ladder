@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.wrangler/
+.dev.vars*
+.env*
+playwright-report/
+test-results/
+*.log
+.tmp/
+
+# Local sound pack, excluded from distribution. The game uses table.wav.
+src/effects/card_*.wav
+src/effects/deck_tap.wav
+src/effects/score_tick.wav

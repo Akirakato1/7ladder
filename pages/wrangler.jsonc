@@ -1,0 +1,9 @@
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "7ladder",
+  "compatibility_date": "2026-05-01",
+  "pages_build_output_dir": "../dist",
+  "services": [
+    { "binding": "GAME", "service": "7ladder" }
+  ]
+}
