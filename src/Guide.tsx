@@ -31,6 +31,7 @@ export function Guide({ modesFirst }: { modesFirst: boolean }) {
         tabIndex={active === i ? 0 : -1} onClick={() => setActive(i)}>{label}</button>)}
     </div>
     {[Setup, Basics, Modes].map((Panel, i) => <div key={i} role="tabpanel" id={id + '-panel-' + i}
+      className={Panel === Modes ? 'mode-guide' : undefined}
       tabIndex={0} aria-labelledby={id + '-tab-' + i} hidden={active !== i}>
       {active === i && <Panel/>}
     </div>)}
@@ -89,9 +90,14 @@ function Basics() {
     )}</p>
     <h3>{t('Ask for a card', 'カードをもらう', '要牌')}</h3>
     <p>{t(
-      'If you can’t play, tap Ask for card. The next player still in the round chooses one card to give you privately. They take the next turn unless they just went out.',
-      '出せないときは「カードをもらう」をタップ。まだ上がっていない次の人が1枚選んで渡し、その人の番になります。カードが見えるのは2人だけです。上がった人は飛ばします。',
-      '无牌可出时点“要牌”。下一位还有手牌的玩家选一张牌私下给你，然后轮到对方出牌。若对方已出完，就跳过对方。'
+      'Can’t play? Tap Ask for card. The next player gives you a card privately, then takes their turn. Giving your last card counts as going out. Skip anyone who’s out.',
+      '出せないときは「カードをもらう」をタップ。次の人が1枚渡してから、その人の番になります。カードが見えるのは2人だけ。最後の1枚を渡しても上がりです。上がった人は飛ばします。',
+      '无牌可出时点“要牌”。下一位玩家私下给你一张牌，然后轮到对方出牌。送出最后一张也算出完。跳过已出完牌的玩家。'
+    )}</p>
+    <p>{t(
+      'A joker pair counts as a move when asking. When giving, count only cards you can play on their own. You can give a returned card again.',
+      'もらうときはジョーカーとの2枚出しも「出せる」とみなします。渡すときは単独で出せる札だけを数えます。戻ってきた札はまた渡せます。',
+      '要牌时，能打出王牌组合也算有牌可出。给牌时，只数能单出的牌。拿回的牌可以再送。'
     )}</p>
     <h3>{t('Going out · 上がり', '上がりと得点', '出完手牌与计分')}</h3>
     <p>{t(
@@ -119,36 +125,36 @@ function Modes() {
       <section>
         <h3><ShieldCheck/>{t('Honest', '正直', '诚实')}</h3>
         <p>{t(
-          'If you have a legal move, play it. You can ask for a card only when you can’t play.',
-          '出せるときは必ず出します。出せるカードがないときだけ、1枚もらえます。',
-          '有牌可出时必须出牌。只有无牌可出时才能要牌。'
+          'Ask only if you can’t play.',
+          '出せないときだけ1枚もらえます。',
+          '无牌可出时才能要牌。'
         )}</p>
       </section>
       <section>
         <h3><VenetianMask/>{t('Bluff', 'ブラフ', '唬牌')}</h3>
         <p>{t(
-          'You may ask even when you can play. That’s a bluff. You can’t bluff on two of your turns in a row.',
-          '出せるのに1枚もらうとブラフです。自分の番に2回続けてブラフはできません。',
-          '有牌可出时要牌就算唬牌。不能连续两个自己的回合都唬牌。'
+          'You may ask even if you can play. No back-to-back bluffs.',
+          '出せても1枚もらえます。2回連続のブラフは禁止です。',
+          '有牌可出也能要牌，但不能连续两回合唬牌。'
         )}</p>
       </section>
     </div>
-    <h3>{t('In both modes', 'どちらのモードでも', '两种模式的共同规则')}</h3>
+    <h3>{t('Both modes', '共通ルール', '共同规则')}</h3>
     <ul className="shared-rules">
       <li><KeyRound/><p>{t(
-        'No legal move? Always ask, even after a bluff. A joker pair counts as a move. Giving a card doesn’t use your turn.',
-        '出せないときはブラフの次の番でも必ずもらいます。ジョーカーと2枚で出せる場合も「出せる」とみなします。人に渡すだけでは自分の番に数えません。',
-        '无牌可出时必须要牌，即使上回合唬过牌也一样。王牌组合也算有牌可出。给别人牌不占自己的回合。'
+        'No move? Ask, even after a bluff.',
+        '出せないときはブラフの直後でも1枚もらいます。',
+        '无牌可出就要牌，刚唬过牌也一样。'
       )}</p></li>
       <li><LockKeyhole/><p>{t(
-        'If only one card in your hand can be played on its own, keep it and give another. Joker pairs don’t count here. You can give the same card again if you get it back.',
-        '単独で出せるカードが1枚だけなら、それを残して別のカードを渡します。ジョーカーとの組み合わせは数えません。戻ってきたカードは何度でも渡せます。',
-        '若只有一张牌能单独打出，必须保留它，给出其他牌。王牌组合不算单张。拿回之前送出的牌后，可以再次送出。'
+        'If only one card can be played on its own, keep it.',
+        '単独で出せる札が1枚だけなら、その札は残します。',
+        '只有一张牌能单出时，必须留着它。'
       )}</p></li>
       <li><CircleCheck/><p>{t(
-        'You can always give your last card, even a bomb or a playable card. That counts as going out.',
-        '最後の1枚は爆弾でも出せるカードでも必ず渡せます。渡して手札がなくなれば上がりです。',
-        '最后一张牌随时都能给出，即使是炸弹或能单独打出的牌。送出最后一张也算出完。'
+        'You can always give your last card, even a bomb.',
+        '最後の1枚は爆弾でも渡せば上がり！',
+        '最后一张牌总能送出，炸弹也行！'
       )}</p></li>
     </ul>
   </>

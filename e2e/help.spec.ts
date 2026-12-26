@@ -79,6 +79,13 @@ test('the read-only lobby summary also links directly to the modes section', asy
   await expect(summary).toContainText('Bluff')
   await button(summary, 'Explain game modes').click()
   await expectSection(guide(page), modes)
+  const panel = guide(page).getByRole('tabpanel')
+  await expect(panel.getByRole('listitem')).toHaveCount(3)
+  await page.evaluate(() => document.fonts.ready)
+  for (const [width, height] of [[320, 568], [568, 320], [844, 390]]) {
+    await page.setViewportSize({ width, height })
+    await expect.poll(() => panel.evaluate(el => el.scrollHeight - el.clientHeight)).toBeLessThanOrEqual(1)
+  }
   await button(guide(page), 'Close').click()
   await expect(summary).toContainText('Manual 7s')
   await expect(summary.getByRole('switch')).toHaveCount(0)
